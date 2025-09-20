@@ -3,11 +3,17 @@ import gymnasium as gym
 import torch
 import numpy as np
 from tqdm import tqdm
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+import time
 
 population_size = 100
-mutation_rate = 0.05
+mutation_rate = 0.1
 generations = 2000
-survival_threshold = 0.25
+mutation_only_proportion = 0.50
+mate_offspring_proportion = 0
+survival_threshold = mutation_only_proportion + mate_offspring_proportion
+test_individual_times = 20
 
 env = gym.make("Blackjack-v1", natural=False, sab=False)
 
@@ -25,6 +31,38 @@ def initialize_population(n):
 
 population = initialize_population(population_size)
 print(population[0])
+
+# Setup for real-time plotting
+plt.ion()  # Turn on interactive mode
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.set_xlabel("Generation")
+ax.set_ylabel("Total Score (Sum of all individuals)")
+ax.set_title("Real-time Evolution Progress")
+ax.grid(True, alpha=0.3)
+
+# Data storage for plotting
+generations_data = []
+average_scores_data = []
+(line,) = ax.plot([], [], "b-", linewidth=2, label="Total Score")
+ax.legend()
+
+
+def update_plot(generation, average_score):
+    """Update the real-time plot with new data"""
+    generations_data.append(generation)
+    average_scores_data.append(average_score)
+
+    # Update line data
+    line.set_data(generations_data, average_scores_data)
+
+    # Adjust axis limits
+    ax.set_xlim(0, max(generation + 1, 10))
+    ax.set_ylim(min(average_scores_data) * 0.95, max(average_scores_data) * 1.05)
+
+    # Draw and flush
+    fig.canvas.draw()
+    fig.canvas.flush_events()
+    plt.pause(0.01)  # Small pause to allow plot to update
 
 
 # %%
@@ -52,13 +90,20 @@ def run_blackjack(individual):
     return total_reward
 
 
-def test_individual(individual, times=10):
-    return sum(run_blackjack(individual) for t in range(times))
+def test_individual(individual, times):
+    return sum(run_blackjack(individual) for t in range(times)) / times
 
 
 for i in tqdm(range(generations)):
-    scores = [test_individual(individual) for individual in population]
-    print(f"Total score: {sum(scores)}")
+    scores = [
+        test_individual(individual, test_individual_times) for individual in population
+    ]
+    average_score = sum(scores) / len(population)
+    print(f"Generation {i}: Average score: {average_score}")
+
+    # Update the real-time plot
+    update_plot(i, average_score)
+
     sorted_score_indices = np.argsort(scores)
     # Find indices of bottom survival_threshold proportion to remove
     num_to_remove = int(len(scores) * survival_threshold)
@@ -69,20 +114,38 @@ for i in tqdm(range(generations)):
     keep_mask[bottom_indices] = False
     keep_population = population[keep_mask]
 
-    # Add descendants to the population
-    num_to_copy = int(len(scores) * survival_threshold)
-    top_indices = sorted_score_indices[population_size - num_to_remove :]
-    top_copies = population[top_indices].clone()
+    def get_mutants(population, sorted_score_indices, mutation_only_proportion):
+        # The best of the population are copied and mutated (no sex)
+        num_to_mutate = int(len(scores) * mutation_only_proportion)
+        top_indices = sorted_score_indices[population_size - num_to_mutate :]
+        top_copies = population[top_indices].clone()
 
-    # Create a tensor of random values between 0 and 1 with the same shape as top_copies
-    mutation_mask = torch.rand_like(top_copies, dtype=torch.float) < mutation_rate
-    # Convert to int if you need integer values (1s and 0s)
-    mutation_mask = mutation_mask.int()
+        # Create a tensor of random values between 0 and 1 with the same shape as top_copies
+        mutation_mask = torch.rand_like(top_copies, dtype=torch.float) < mutation_rate
+        # Convert to int if you need integer values (1s and 0s)
+        mutation_mask = mutation_mask.int()
 
-    mutated_copies = torch.logical_xor(mutation_mask, top_copies)
+        mutated_copies = torch.logical_xor(mutation_mask, top_copies)
+        return mutated_copies
 
+    # def get_offspring(population, sorted_score_indices, mate_offspring_proportion)
+
+    mutated_copies = get_mutants(
+        population,
+        sorted_score_indices,
+        mutation_only_proportion=mutation_only_proportion,
+    )
     population = torch.cat((keep_population, mutated_copies))
+    assert len(population) == population_size
 
+print(f"\nEvolution completed! Final total score: {average_scores_data[-1]}")
+print(f"Best generation: {generations_data[np.argmax(average_scores_data)]}")
+print(f"Best total score: {max(average_scores_data)}")
+
+# Keep the plot open and save it
+plt.ioff()  # Turn off interactive mode
+plt.savefig("evolution_progress.png", dpi=300, bbox_inches="tight")
+plt.show()  # Keep the plot window open
 
 env.close()
 

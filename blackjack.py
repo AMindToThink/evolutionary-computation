@@ -10,8 +10,8 @@ import time
 population_size = 100
 mutation_rate = 0.1
 generations = 2000
-mutation_only_proportion = 0.50
-mate_offspring_proportion = 0
+mutation_only_proportion = 0.05
+mate_offspring_proportion = 0.2
 survival_threshold = mutation_only_proportion + mate_offspring_proportion
 test_individual_times = 20
 
@@ -128,14 +128,40 @@ for i in tqdm(range(generations)):
         mutated_copies = torch.logical_xor(mutation_mask, top_copies)
         return mutated_copies
 
-    # def get_offspring(population, sorted_score_indices, mate_offspring_proportion)
+    def get_offspring(keep_population, sorted_score_indices, mate_offspring_proportion):
+        num_mate_offspring = int(len(scores) * mate_offspring_proportion)
+
+        # Method 1: Random pairing from keep_population
+        # Randomly select pairs from the surviving population
+        num_survivors = len(keep_population)
+
+        # Create random indices for parent pairs
+        parent1_indices = torch.randint(0, num_survivors, (num_mate_offspring,))
+        parent2_indices = torch.randint(0, num_survivors, (num_mate_offspring,))
+
+        # Get the actual parent tensors
+        parents1 = keep_population[parent1_indices]
+        parents2 = keep_population[parent2_indices]
+
+        # Create offspring through crossover (simple example: random crossover)
+        crossover_mask = torch.rand_like(parents1, dtype=torch.float) < 0.5
+        offspring = torch.where(crossover_mask, parents1, parents2)
+
+        return offspring
 
     mutated_copies = get_mutants(
         population,
         sorted_score_indices,
         mutation_only_proportion=mutation_only_proportion,
     )
-    population = torch.cat((keep_population, mutated_copies))
+
+    offspring = get_offspring(
+        keep_population,
+        sorted_score_indices,
+        mate_offspring_proportion=mate_offspring_proportion,
+    )
+
+    population = torch.cat((keep_population, mutated_copies, offspring))
     assert len(population) == population_size
 
 print(f"\nEvolution completed! Final total score: {average_scores_data[-1]}")

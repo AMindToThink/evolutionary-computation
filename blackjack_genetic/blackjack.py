@@ -3,18 +3,33 @@ import gymnasium as gym
 import torch
 import numpy as np
 from tqdm import tqdm
-import matplotlib.pyplot as plt
-from matplotlib.animation import FuncAnimation
+import wandb
 import time
 
-population_size = 1000
+population_size = 10000
 mutation_rate = 0.1
 generations = 2000
-mutation_only_proportion = 0.05
-mate_offspring_proportion = 0.2
-sexy_proportion = 0.1
+mutation_only_proportion = 0.15
+mate_offspring_proportion = 0.6
+sexy_proportion = 0.15
 survival_threshold = mutation_only_proportion + mate_offspring_proportion
-test_individual_times = 10
+assert sexy_proportion < 1 - survival_threshold
+test_individual_times = 20
+
+# Initialize Weights & Biases
+wandb.init(
+    project="blackjack-evolution",
+    config={
+        "population_size": population_size,
+        "mutation_rate": mutation_rate,
+        "generations": generations,
+        "mutation_only_proportion": mutation_only_proportion,
+        "mate_offspring_proportion": mate_offspring_proportion,
+        "sexy_proportion": sexy_proportion,
+        "survival_threshold": survival_threshold,
+        "test_individual_times": test_individual_times,
+    },
+)
 
 env = gym.make("Blackjack-v1", natural=False, sab=False)
 
@@ -31,39 +46,8 @@ def initialize_population(n):
 
 
 population = initialize_population(population_size)
-print(population[0])
-
-# Setup for real-time plotting
-plt.ion()  # Turn on interactive mode
-fig, ax = plt.subplots(figsize=(10, 6))
-ax.set_xlabel("Generation")
-ax.set_ylabel("Total Score (Sum of all individuals)")
-ax.set_title("Real-time Evolution Progress")
-ax.grid(True, alpha=0.3)
-
-# Data storage for plotting
-generations_data = []
+# Data storage for tracking best scores
 average_scores_data = []
-(line,) = ax.plot([], [], "b-", linewidth=2, label="Total Score")
-ax.legend()
-
-
-def update_plot(generation, average_score):
-    """Update the real-time plot with new data"""
-    generations_data.append(generation)
-    average_scores_data.append(average_score)
-
-    # Update line data
-    line.set_data(generations_data, average_scores_data)
-
-    # Adjust axis limits
-    ax.set_xlim(0, max(generation + 1, 10))
-    ax.set_ylim(min(average_scores_data) - 0.05, max(average_scores_data) + 0.05)
-
-    # Draw and flush
-    fig.canvas.draw()
-    fig.canvas.flush_events()
-    plt.pause(0.01)  # Small pause to allow plot to update
 
 
 # %%
@@ -77,7 +61,7 @@ def run_blackjack(individual):
 
     while not episode_over:
         # Choose an action: 0 = push cart left, 1 = push cart right
-        action = individual[observation[0], observation[1], observation[2]].int().item()
+        action = individual[observation].int().item()
         # print(f"Taking {action}")
         # Take the action and see what happens
         observation, reward, terminated, truncated, info = env.step(action)
@@ -95,15 +79,48 @@ def test_individual(individual, times):
     return sum(run_blackjack(individual) for t in range(times)) / times
 
 
-for i in tqdm(range(generations)):
+for i in range(generations):
     scores = [
         test_individual(individual, test_individual_times) for individual in population
     ]
     average_score = sum(scores) / len(population)
+    max_score = max(scores)
+    min_score = min(scores)
     print(f"Generation {i}: Average score: {average_score}")
 
-    # Update the real-time plot
-    update_plot(i, average_score)
+    # Get best individual more efficiently
+    best_idx = np.argmax(scores)
+    best_individual = population[best_idx]
+
+    # Log metrics to wandb
+    wandb.log(
+        {
+            "generation": i,
+            "average_score": average_score,
+            "max_score": max_score,
+            "min_score": min_score,
+            "score_std": np.std(scores),
+        }
+    )
+
+    # Log best solution periodically (every 100 generations) to avoid excessive data
+    if i % 100 == 0 or i == generations - 1:
+        wandb.log(
+            {
+                "best_solution_tensor": wandb.Histogram(
+                    best_individual.float().numpy()
+                ),
+                "best_solution_summary": {
+                    "generation": i,
+                    "score": max_score,
+                    "solution_mean": float(best_individual.float().mean()),
+                    "solution_std": float(best_individual.float().std()),
+                    "true_ratio": float(
+                        best_individual.float().mean()
+                    ),  # proportion of True values
+                },
+            }
+        )
 
     sorted_score_indices = np.argsort(scores)
     # Find indices of bottom survival_threshold proportion to remove
@@ -167,15 +184,10 @@ for i in tqdm(range(generations)):
     population = torch.cat((keep_population, mutated_copies, offspring))
     assert len(population) == population_size
 
-print(f"\nEvolution completed! Final total score: {average_scores_data[-1]}")
-print(f"Best generation: {generations_data[np.argmax(average_scores_data)]}")
-print(f"Best total score: {max(average_scores_data)}")
+print(f"\nEvolution completed! Final average score: {average_score}")
 
-# Keep the plot open and save it
-plt.ioff()  # Turn off interactive mode
-plt.savefig("evolution_progress.png", dpi=300, bbox_inches="tight")
-plt.show()  # Keep the plot window open
-
+# Finish the wandb run
+wandb.finish()
 env.close()
 
 # %%

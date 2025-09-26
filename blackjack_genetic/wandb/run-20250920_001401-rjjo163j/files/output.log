@@ -1,0 +1,95 @@
+Observation shape: (np.int64(32), np.int64(11), np.int64(2))
+Generation 0: Average score: -0.39468000000000003
+Generation 1: Average score: -0.375535
+Generation 2: Average score: -0.359585
+Generation 3: Average score: -0.343425
+Generation 4: Average score: -0.332335
+Generation 5: Average score: -0.322125
+Generation 6: Average score: -0.31736
+Generation 7: Average score: -0.305935
+Generation 8: Average score: -0.297425
+Generation 9: Average score: -0.29527
+Generation 10: Average score: -0.284955
+Generation 11: Average score: -0.282585
+Generation 12: Average score: -0.27364
+Generation 13: Average score: -0.26811
+Generation 14: Average score: -0.266085
+Generation 15: Average score: -0.25795999999999997
+Generation 16: Average score: -0.256885
+Generation 17: Average score: -0.251865
+Generation 18: Average score: -0.24881999999999999
+Generation 19: Average score: -0.2441
+Generation 20: Average score: -0.23854499999999998
+Generation 21: Average score: -0.235145
+Generation 22: Average score: -0.23747
+Generation 23: Average score: -0.237465
+Generation 24: Average score: -0.23344
+Generation 25: Average score: -0.230025
+Generation 26: Average score: -0.22703
+Generation 27: Average score: -0.22556500000000002
+Generation 28: Average score: -0.22295
+Generation 29: Average score: -0.22019499999999997
+Generation 30: Average score: -0.22248
+Generation 31: Average score: -0.2222
+Generation 32: Average score: -0.21373499999999998
+Generation 33: Average score: -0.21158000000000002
+Generation 34: Average score: -0.214125
+Generation 35: Average score: -0.21211
+Generation 36: Average score: -0.21306
+Generation 37: Average score: -0.21068499999999998
+Generation 38: Average score: -0.20490999999999998
+Generation 39: Average score: -0.20613
+Generation 40: Average score: -0.207285
+Generation 41: Average score: -0.205325
+Generation 42: Average score: -0.20013
+Generation 43: Average score: -0.2043
+Generation 44: Average score: -0.20022
+Generation 45: Average score: -0.20155
+Generation 46: Average score: -0.20226
+Generation 47: Average score: -0.199465
+Generation 48: Average score: -0.19651
+Generation 49: Average score: -0.19533
+Generation 50: Average score: -0.196595
+Generation 51: Average score: -0.19627
+Generation 52: Average score: -0.19666
+Generation 53: Average score: -0.1949
+Generation 54: Average score: -0.19654000000000002
+Generation 55: Average score: -0.195475
+Generation 56: Average score: -0.19835999999999998
+Generation 57: Average score: -0.19237
+Generation 58: Average score: -0.1943
+Generation 59: Average score: -0.194705
+Generation 60: Average score: -0.19367
+Generation 61: Average score: -0.191215
+Generation 62: Average score: -0.193795
+Generation 63: Average score: -0.19057000000000002
+Generation 64: Average score: -0.18749000000000002
+Generation 65: Average score: -0.18982000000000002
+Generation 66: Average score: -0.187105
+Generation 67: Average score: -0.18949000000000002
+Generation 68: Average score: -0.1882
+Generation 69: Average score: -0.189665
+Generation 70: Average score: -0.191475
+Generation 71: Average score: -0.183515
+Generation 72: Average score: -0.18638
+Generation 73: Average score: -0.18579500000000002
+Generation 74: Average score: -0.18854
+Generation 75: Average score: -0.18945
+Generation 76: Average score: -0.185175
+Generation 77: Average score: -0.19091
+Generation 78: Average score: -0.18671500000000002
+Generation 79: Average score: -0.186475
+Traceback (most recent call last):
+  File "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/blackjack.py", line 84, in <module>
+    test_individual(individual, test_individual_times) for individual in population
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/blackjack.py", line 79, in test_individual
+    return sum(run_blackjack(individual) for t in range(times)) / times
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/blackjack.py", line 79, in <genexpr>
+    return sum(run_blackjack(individual) for t in range(times)) / times
+               ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/blackjack.py", line 64, in run_blackjack
+    action = individual[observation].int().item()
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+KeyboardInterrupt

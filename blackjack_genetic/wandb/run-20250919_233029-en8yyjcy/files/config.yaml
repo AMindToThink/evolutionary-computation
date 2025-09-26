@@ -1,0 +1,62 @@
+_wandb:
+    value:
+        cli_version: 0.22.0
+        e:
+            pe4xlwum4jet5p6e3bdtpxtjrg2l3bnq:
+                apple:
+                    ecpuCores: 2
+                    gpuCores: 32
+                    memoryGb: 64
+                    name: Apple M1 Max
+                    pcpuCores: 8
+                    ramTotalBytes: "68719476736"
+                codePath: blackjack.py
+                codePathLocal: blackjack.py
+                cpu_count: 10
+                cpu_count_logical: 10
+                disk:
+                    /:
+                        total: "3996329328640"
+                        used: "1374957879296"
+                email: matthewkhoriaty2026@u.northwestern.edu
+                executable: /Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/.venv/bin/python
+                git:
+                    commit: 8c11877601cd8ccda1e677e3918d1f5b807e0321
+                host: dhcp-10-105-232-53.wireless.northwestern.private
+                memory:
+                    total: "68719476736"
+                os: macOS-15.6.1-arm64-arm-64bit-Mach-O
+                program: /Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/blackjack.py
+                python: CPython 3.13.2
+                root: /Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation
+                startedAt: "2025-09-20T04:30:29.917498Z"
+                writerId: pe4xlwum4jet5p6e3bdtpxtjrg2l3bnq
+        m: []
+        python_version: 3.13.2
+        t:
+            "1":
+                - 1
+            "2":
+                - 1
+            "3":
+                - 16
+            "4": 3.13.2
+            "5": 0.22.0
+            "12": 0.22.0
+            "13": darwin-arm64
+generations:
+    value: 2000
+mate_offspring_proportion:
+    value: 0.4
+mutation_only_proportion:
+    value: 0.1
+mutation_rate:
+    value: 0.1
+population_size:
+    value: 500
+sexy_proportion:
+    value: 0.15
+survival_threshold:
+    value: 0.5
+test_individual_times:
+    value: 20

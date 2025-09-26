@@ -1,0 +1,35 @@
+{
+  "os":  "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+  "python":  "CPython 3.13.2",
+  "startedAt":  "2025-09-20T04:50:07.022117Z",
+  "program":  "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/blackjack.py",
+  "codePath":  "blackjack.py",
+  "codePathLocal":  "blackjack.py",
+  "git":  {
+    "commit":  "8c11877601cd8ccda1e677e3918d1f5b807e0321"
+  },
+  "email":  "matthewkhoriaty2026@u.northwestern.edu",
+  "root":  "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation",
+  "host":  "dhcp-10-105-232-53.wireless.northwestern.private",
+  "executable":  "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/.venv/bin/python",
+  "cpu_count":  10,
+  "cpu_count_logical":  10,
+  "disk":  {
+    "/":  {
+      "total":  "3996329328640",
+      "used":  "1375074754560"
+    }
+  },
+  "memory":  {
+    "total":  "68719476736"
+  },
+  "apple":  {
+    "name":  "Apple M1 Max",
+    "ecpuCores":  2,
+    "pcpuCores":  8,
+    "gpuCores":  32,
+    "memoryGb":  64,
+    "ramTotalBytes":  "68719476736"
+  },
+  "writerId":  "9bg0hxcsm2fmdx7ehll996e5soswbgsc"
+}

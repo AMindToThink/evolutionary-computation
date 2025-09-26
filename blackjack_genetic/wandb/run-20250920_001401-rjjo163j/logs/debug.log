@@ -1,0 +1,23 @@
+2025-09-20 00:14:01,581 INFO    MainThread:60559 [wandb_setup.py:_flush():81] Current SDK version is 0.22.0
+2025-09-20 00:14:01,581 INFO    MainThread:60559 [wandb_setup.py:_flush():81] Configure stats pid to 60559
+2025-09-20 00:14:01,581 INFO    MainThread:60559 [wandb_setup.py:_flush():81] Loading settings from /Users/matthew.khoriaty/.config/wandb/settings
+2025-09-20 00:14:01,581 INFO    MainThread:60559 [wandb_setup.py:_flush():81] Loading settings from /Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/wandb/settings
+2025-09-20 00:14:01,581 INFO    MainThread:60559 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2025-09-20 00:14:01,581 INFO    MainThread:60559 [wandb_init.py:setup_run_log_directory():686] Logging user logs to /Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/wandb/run-20250920_001401-rjjo163j/logs/debug.log
+2025-09-20 00:14:01,581 INFO    MainThread:60559 [wandb_init.py:setup_run_log_directory():687] Logging internal logs to /Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/wandb/run-20250920_001401-rjjo163j/logs/debug-internal.log
+2025-09-20 00:14:01,582 INFO    MainThread:60559 [wandb_init.py:init():813] calling init triggers
+2025-09-20 00:14:01,582 INFO    MainThread:60559 [wandb_init.py:init():818] wandb.init called with sweep_config: {}
+config: {'population_size': 10000, 'mutation_rate': 0.1, 'generations': 2000, 'mutation_only_proportion': 0.15, 'mate_offspring_proportion': 0.6, 'sexy_proportion': 0.15, 'survival_threshold': 0.75, 'test_individual_times': 20, '_wandb': {}}
+2025-09-20 00:14:01,582 INFO    MainThread:60559 [wandb_init.py:init():861] starting backend
+2025-09-20 00:14:01,801 INFO    MainThread:60559 [wandb_init.py:init():864] sending inform_init request
+2025-09-20 00:14:01,837 INFO    MainThread:60559 [wandb_init.py:init():872] backend started and connected
+2025-09-20 00:14:01,839 INFO    MainThread:60559 [wandb_init.py:init():942] updated telemetry
+2025-09-20 00:14:01,859 INFO    MainThread:60559 [wandb_init.py:init():966] communicating run to backend with 90.0 second timeout
+2025-09-20 00:14:02,166 INFO    MainThread:60559 [wandb_init.py:init():1017] starting run threads in backend
+2025-09-20 00:14:02,216 INFO    MainThread:60559 [wandb_run.py:_console_start():2506] atexit reg
+2025-09-20 00:14:02,216 INFO    MainThread:60559 [wandb_run.py:_redirect():2354] redirect: wrap_raw
+2025-09-20 00:14:02,216 INFO    MainThread:60559 [wandb_run.py:_redirect():2423] Wrapping output streams.
+2025-09-20 00:14:02,216 INFO    MainThread:60559 [wandb_run.py:_redirect():2446] Redirects installed.
+2025-09-20 00:14:02,218 INFO    MainThread:60559 [wandb_init.py:init():1057] run started, returning control to user process
+2025-09-20 00:25:01,549 INFO    wandb-AsyncioManager-main:60559 [service_client.py:_forward_responses():84] Reached EOF.
+2025-09-20 00:25:01,549 INFO    wandb-AsyncioManager-main:60559 [mailbox.py:close():137] Closing mailbox, abandoning 1 handles.

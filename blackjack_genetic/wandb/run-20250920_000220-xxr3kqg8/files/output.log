@@ -1,0 +1,115 @@
+Observation shape: (np.int64(32), np.int64(11), np.int64(2))
+Generation 0: Average score: -0.39782
+/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/.venv/lib/python3.13/site-packages/wandb/sdk/data_types/histogram.py:86: RuntimeWarning: Converting input from bool to <class 'numpy.uint8'> for compatibility.
+  histogram, bins = np.histogram(sequence, bins=num_bins)
+Generation 1: Average score: -0.37677
+Generation 2: Average score: -0.36477
+Generation 3: Average score: -0.34686
+Generation 4: Average score: -0.333565
+Generation 5: Average score: -0.32434
+Generation 6: Average score: -0.315485
+Generation 7: Average score: -0.30715
+Generation 8: Average score: -0.301505
+Generation 9: Average score: -0.294015
+Generation 10: Average score: -0.28565
+Generation 11: Average score: -0.27833
+Generation 12: Average score: -0.269775
+Generation 13: Average score: -0.268965
+Generation 14: Average score: -0.262795
+Generation 15: Average score: -0.25948499999999997
+Generation 16: Average score: -0.25522
+Generation 17: Average score: -0.24906999999999999
+Generation 18: Average score: -0.251225
+Generation 19: Average score: -0.24273499999999998
+Generation 20: Average score: -0.2442
+Generation 21: Average score: -0.23765999999999998
+Generation 22: Average score: -0.23135
+Generation 23: Average score: -0.233675
+Generation 24: Average score: -0.22733499999999998
+Generation 25: Average score: -0.2245
+Generation 26: Average score: -0.220925
+Generation 27: Average score: -0.22230999999999998
+Generation 28: Average score: -0.217825
+Generation 29: Average score: -0.21828000000000003
+Generation 30: Average score: -0.220755
+Generation 31: Average score: -0.21860500000000002
+Generation 32: Average score: -0.214775
+Generation 33: Average score: -0.21524000000000001
+Generation 34: Average score: -0.21416999999999997
+Generation 35: Average score: -0.21509
+Generation 36: Average score: -0.209965
+Generation 37: Average score: -0.20961
+Generation 38: Average score: -0.20693000000000003
+Generation 39: Average score: -0.20874
+Generation 40: Average score: -0.20726
+Generation 41: Average score: -0.20639000000000002
+Generation 42: Average score: -0.20368
+Generation 43: Average score: -0.201425
+Generation 44: Average score: -0.205765
+Generation 45: Average score: -0.202775
+Generation 46: Average score: -0.20288499999999998
+Generation 47: Average score: -0.19838
+Generation 48: Average score: -0.19946
+Generation 49: Average score: -0.20038499999999998
+Generation 50: Average score: -0.19994
+Generation 51: Average score: -0.19946
+Generation 52: Average score: -0.194885
+Generation 53: Average score: -0.193205
+Generation 54: Average score: -0.192305
+Generation 55: Average score: -0.19571
+Generation 56: Average score: -0.191655
+Generation 57: Average score: -0.186865
+Generation 58: Average score: -0.18957000000000002
+Generation 59: Average score: -0.19526500000000002
+Generation 60: Average score: -0.194655
+Generation 61: Average score: -0.18989
+Generation 62: Average score: -0.191635
+Generation 63: Average score: -0.18989
+Generation 64: Average score: -0.18805999999999998
+Generation 65: Average score: -0.190415
+Generation 66: Average score: -0.187975
+Generation 67: Average score: -0.189305
+Generation 68: Average score: -0.193525
+Generation 69: Average score: -0.182805
+Generation 70: Average score: -0.18914
+Generation 71: Average score: -0.18329
+Generation 72: Average score: -0.185135
+Generation 73: Average score: -0.18607
+Generation 74: Average score: -0.18726500000000001
+Generation 75: Average score: -0.186675
+Generation 76: Average score: -0.18406
+Generation 77: Average score: -0.18692999999999999
+Generation 78: Average score: -0.18650999999999998
+Generation 79: Average score: -0.187335
+Generation 80: Average score: -0.187325
+Generation 81: Average score: -0.18235
+Generation 82: Average score: -0.187655
+Traceback (most recent call last):
+  File "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/blackjack.py", line 84, in <module>
+    test_individual(individual, test_individual_times) for individual in population
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/blackjack.py", line 79, in test_individual
+    return sum(run_blackjack(individual) for t in range(times)) / times
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/blackjack.py", line 79, in <genexpr>
+    return sum(run_blackjack(individual) for t in range(times)) / times
+               ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/blackjack.py", line 67, in run_blackjack
+    observation, reward, terminated, truncated, info = env.step(action)
+                                                       ~~~~~~~~^^^^^^^^
+  File "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/.venv/lib/python3.13/site-packages/gymnasium/wrappers/common.py", line 393, in step
+    return super().step(action)
+           ~~~~~~~~~~~~^^^^^^^^
+  File "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/.venv/lib/python3.13/site-packages/gymnasium/core.py", line 327, in step
+    return self.env.step(action)
+           ~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/.venv/lib/python3.13/site-packages/gymnasium/wrappers/common.py", line 285, in step
+    return self.env.step(action)
+           ~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/.venv/lib/python3.13/site-packages/gymnasium/envs/toy_text/blackjack.py", line 196, in step
+    return self._get_obs(), reward, terminated, False, {}
+           ~~~~~~~~~~~~~^^
+  File "/Users/matthew.khoriaty/Desktop/Northwestern/Classes/Senior/evolutionary computation/.venv/lib/python3.13/site-packages/gymnasium/envs/toy_text/blackjack.py", line 198, in _get_obs
+    def _get_obs(self):
+
+KeyboardInterrupt
